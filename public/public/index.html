@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>STREET CYPHER - Battle Live</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="brick-wall">
+    <header>
+      <h1 class="graffiti-title">STREET <span>CYPHER</span></h1>
+      <p class="subtitle">1 INSTRU • 2 RAPPEURS • LE PUBLIC JUGE</p>
+    </header>
+
+    <section id="lobby" class="panel">
+      <input type="text" id="mc-name" placeholder="Ton blase de MC..." maxlength="15">
+      
+      <div class="beat-box">
+        <label for="beat-select">🎵 CHOISIS L'INSTRU DU BATTLE :</label>
+        <select id="beat-select">
+          <option value="/Mystik%202.mp3">Mystik 2</option>
+        </select>
+        <button type="button" id="btn-preview-beat" class="btn-audio">▶️ ÉCOUTER L'INSTRU</button>
+      </div>
+
+      <audio id="beat-audio" controls playsinline loop></audio>
+
+      <div class="action-buttons">
+        <button type="button" id="btn-rap" class="btn-spray">🎤 ENTRER DANS LE BATTLE</button>
+        <button type="button" id="btn-solo-test" class="btn-test">📹 TESTER MA CAM + INSTRU</button>
+      </div>
+      <p id="status-msg"></p>
+    </section>
+
+    <main id="arena" class="arena">
+      <div class="rapper-box" id="box-r1">
+        <div class="tag-name" id="name-r1">MC 1 (En attente...)</div>
+        <video id="video-r1" autoplay playsinline muted></video>
+        <button type="button" class="btn-vote" onclick="vote('r1')">🔥 VOTER MC 1 (<span id="votes-r1">0</span>)</button>
+      </div>
+
+      <div class="vs-badge">VS</div>
+
+      <div class="rapper-box" id="box-r2">
+        <div class="tag-name" id="name-r2">MC 2 (En attente...)</div>
+        <video id="video-r2" autoplay playsinline></video>
+        <button type="button" class="btn-vote" onclick="vote('r2')">🔥 VOTER MC 2 (<span id="votes-r2">0</span>)</button>
+      </div>
+    </main>
+
+    <button type="button" id="btn-next" class="btn-next hidden">⏭️ NEXT BATTLE</button>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
