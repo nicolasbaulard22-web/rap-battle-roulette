@@ -1,0 +1,219 @@
+@font-face {
+  font-family: 'Graf';
+  src: url('/Graf.ttf');
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: #0b0b0b;
+  background-image:
+    linear-gradient(335deg, #161616 23px, transparent 23px),
+    linear-gradient(155deg, #161616 23px, transparent 23px),
+    linear-gradient(335deg, #121212 23px, transparent 23px),
+    linear-gradient(155deg, #121212 23px, transparent 23px);
+  background-size: 58px 58px;
+  background-position: 0px 2px, 4px 35px, 29px 31px, 34px 6px;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  text-align: center;
+  min-height: 100vh;
+}
+
+.brick-wall {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 15px;
+}
+
+.graffiti-title {
+  font-family: 'Graf', sans-serif;
+  font-size: 4.5rem;
+  color: #ffea00;
+  text-shadow: 4px 4px 0px #ff0055, -2px -2px 0px #00e5ff;
+  letter-spacing: 3px;
+  transform: rotate(-2deg);
+  margin-bottom: 5px;
+  font-weight: normal;
+}
+
+.graffiti-title span {
+  color: #ff0055;
+  text-shadow: 4px 4px 0px #ffea00;
+}
+
+.subtitle {
+  font-family: 'Graf', sans-serif;
+  color: #00e5ff;
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+.panel {
+  background: rgba(18, 18, 18, 0.95);
+  border: 3px dashed #ffea00;
+  padding: 15px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  margin: 0 auto 20px auto;
+  width: 100%;
+  max-width: 650px;
+}
+
+.beat-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.beat-box label {
+  font-family: 'Graf', sans-serif;
+  color: #ffea00;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  width: 100%;
+}
+
+input, select {
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: bold;
+  background: #000;
+  color: #fff;
+  border: 2px solid #555;
+  border-radius: 4px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  width: 100%;
+}
+
+.btn-spray {
+  background: #ff0055;
+  color: #fff;
+  font-family: 'Graf', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  padding: 12px 25px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px #ffea00;
+  transition: transform 0.1s;
+}
+
+.btn-spray:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #ffea00; }
+.btn-spray:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-test {
+  background: #222;
+  color: #00e5ff;
+  font-family: 'Graf', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  padding: 12px 20px;
+  border: 2px solid #00e5ff;
+  cursor: pointer;
+}
+
+.btn-audio {
+  background: #00e5ff;
+  color: #000;
+  font-family: 'Graf', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  padding: 10px 18px;
+  border: none;
+  cursor: pointer;
+}
+
+audio { width: 100%; max-width: 400px; height: 36px; }
+
+.arena {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.rapper-box {
+  flex: 1;
+  width: 100%;
+  background: #0a0a0a;
+  border: 4px solid #333;
+  padding: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.9);
+}
+
+.tag-name {
+  font-family: 'Graf', sans-serif;
+  font-size: 1.8rem;
+  color: #00e5ff;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+video {
+  width: 100%;
+  height: 300px;
+  background: #000;
+  object-fit: cover;
+  border: 2px solid #ff0055;
+  transform: scaleX(-1);
+}
+
+.vs-badge {
+  font-family: 'Graf', sans-serif;
+  font-size: 3.8rem;
+  color: #ffea00;
+  text-shadow: 3px 3px 0 #ff0055;
+}
+
+.btn-vote {
+  margin-top: 12px;
+  width: 100%;
+  padding: 14px;
+  font-family: 'Graf', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  background: #1f1f1f;
+  color: #ffea00;
+  border: 2px solid #ffea00;
+  cursor: pointer;
+}
+
+.btn-vote:active { background: #ffea00; color: #000; }
+
+.btn-next {
+  margin-top: 25px;
+  padding: 12px 30px;
+  font-family: 'Graf', sans-serif;
+  font-size: 1.5rem;
+  background: #00e5ff;
+  color: #000;
+  border: none;
+  box-shadow: 4px 4px 0 #ff0055;
+  cursor: pointer;
+}
+
+.hidden { display: none !important; }
+#status-msg { width: 100%; color: #00e5ff; margin-top: 5px; font-weight: bold; }
+
+@media (max-width: 768px) {
+  .arena { flex-direction: column; }
+  .graffiti-title { font-size: 3.2rem; }
+  video { height: 240px; }
+}
