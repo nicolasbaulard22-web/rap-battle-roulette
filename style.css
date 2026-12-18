@@ -1,0 +1,519 @@
+@font-face {
+  font-family: 'Graf';
+  src: url('/Graf.ttf');
+}
+
+:root {
+  --bg-dark: #070708;
+  --panel-bg: rgba(14, 14, 16, 0.88);
+  --blood: #e60023;
+  --blood-glow: rgba(230, 0, 35, 0.45);
+  --white: #ffffff;
+  --muted: #8e8e93;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(230, 0, 35, 0.08), transparent 70%),
+    url('/bg.jpg.jpeg');
+  background-repeat: repeat;
+  background-size: cover, 110px auto;
+  background-position: center;
+  color: var(--white);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(5, 5, 6, 0.92);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.welcome-card {
+  background: #0d0d0f;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-top: 3px solid var(--blood);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95), 0 0 25px var(--blood-glow);
+  max-width: 440px;
+  width: 100%;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.top-welcome-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.rec-dot {
+  color: var(--blood);
+  font-weight: 900;
+  animation: pulseRec 1.2s infinite;
+}
+
+@keyframes pulseRec {
+  0%, 100% { opacity: 1; text-shadow: 0 0 8px var(--blood); }
+  50% { opacity: 0.25; text-shadow: none; }
+}
+
+.pa-badge {
+  border: 1.5px solid var(--white);
+  background: #000;
+  color: var(--white);
+  font-weight: 900;
+  font-size: 0.65rem;
+  letter-spacing: 1.2px;
+  padding: 3px 8px;
+  line-height: 1.15;
+}
+
+.pa-badge span {
+  background: var(--white);
+  color: #000;
+  display: block;
+  margin-top: 2px;
+  padding: 1px 3px;
+}
+
+.graffiti-title {
+  font-family: 'Graf', sans-serif;
+  font-size: 2.1rem;
+  color: var(--white);
+  text-shadow: 3px 3px 0px #000, 0 0 15px var(--blood-glow);
+  letter-spacing: 2px;
+  transform: rotate(-1.5deg);
+  font-weight: normal;
+  max-width: 100%;
+}
+
+.graffiti-title span {
+  color: var(--white);
+  background: var(--blood);
+  padding: 0 10px;
+  border-radius: 4px;
+}
+
+.welcome-pitch {
+  font-family: 'Graf', sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  color: #e5e5ea;
+}
+
+.rules-box {
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid var(--blood);
+  border-radius: 6px;
+  padding: 10px;
+  text-align: left;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--blood);
+  text-decoration: underline;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cgu-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  text-align: left;
+  width: 100%;
+}
+
+.cgu-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blood);
+}
+
+.cgu-scroll {
+  max-height: 45dvh;
+  overflow-y: auto;
+  text-align: left;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  background: #141416;
+  padding: 10px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-blood {
+  background: var(--blood);
+  color: var(--white);
+  font-family: 'Graf', sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 2px;
+  word-spacing: 6px;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px var(--blood-glow);
+  width: 100%;
+}
+
+.btn-blood:active { transform: scale(0.97); }
+.btn-blood:disabled { opacity: 0.35; box-shadow: none; }
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  font-family: 'Graf', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.app-shell {
+  height: 100dvh;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.top-bar {
+  flex-shrink: 0;
+  background: var(--panel-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Graf', sans-serif;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+.brand b {
+  background: var(--blood);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.custom-player {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  padding: 2px 4px 2px 10px;
+  min-width: 0;
+}
+
+.custom-player select {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  outline: none;
+  min-width: 0;
+}
+
+.btn-play-beat {
+  background: var(--blood);
+  color: var(--white);
+  border: none;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-drawer {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-family: 'Graf', sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.lobby-drawer {
+  flex-shrink: 0;
+  background: var(--panel-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.drawer-row {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.drawer-row input {
+  flex: 1.5;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--white);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  min-width: 0;
+}
+
+.drawer-row .btn-blood {
+  flex: 1;
+  padding: 8px 6px;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  word-spacing: 2px;
+}
+
+.drawer-row .btn-ghost {
+  padding: 8px 7px;
+  font-size: 0.8rem;
+}
+
+#status-msg { font-size: 0.72rem; color: #ff453a; font-weight: 700; text-align: center; }
+
+.arena-stacked {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.cam-card {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: #000;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.8);
+}
+
+.cam-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  filter: contrast(1.15) saturate(0.85);
+}
+
+/* EFFETS VIDÉO EN DIRECT */
+.cam-card.fx-bw video {
+  filter: grayscale(100%) contrast(1.4) brightness(0.95);
+}
+
+.cam-card.fx-cctv video {
+  filter: grayscale(100%) contrast(1.6) sepia(100%) hue-rotate(-50deg) saturate(4);
+}
+
+.cam-card.fx-cctv::after,
+.cam-card.fx-glitch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.25) 0px,
+    rgba(0, 0, 0, 0.25) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cam-card.fx-glitch video {
+  filter: contrast(1.5) saturate(1.8);
+  animation: glitchCam 0.25s infinite;
+}
+
+@keyframes glitchCam {
+  0% { transform: scaleX(-1) translate(0, 0); filter: hue-rotate(0deg) contrast(1.5); }
+  25% { transform: scaleX(-1) translate(-3px, 1px); filter: hue-rotate(90deg) contrast(1.8); }
+  50% { transform: scaleX(-1) translate(3px, -1px); filter: invert(0.15) contrast(1.6); }
+  75% { transform: scaleX(-1) translate(-2px, -1px); filter: hue-rotate(-90deg) contrast(1.7); }
+  100% { transform: scaleX(-1) translate(0, 0); }
+}
+
+.cam-hud-top {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.cctv-badge {
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid var(--blood);
+  color: var(--white);
+  font-size: 0.65rem;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+.mc-tag {
+  font-family: 'Graf', sans-serif;
+  font-size: 1.05rem;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 2px 10px;
+  border-radius: 6px;
+  border-left: 3px solid var(--blood);
+  letter-spacing: 1px;
+}
+
+.btn-vote-hud {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  z-index: 5;
+  background: rgba(15, 15, 18, 0.88);
+  backdrop-filter: blur(6px);
+  color: var(--white);
+  border: 1.5px solid var(--white);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-family: 'Graf', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+}
+
+.btn-vote-hud:active {
+  background: var(--blood);
+  border-color: var(--blood);
+  transform: scale(0.95);
+}
+
+.battle-divider {
+  flex-shrink: 0;
+  position: relative;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vote-bar-bg {
+  width: 100%;
+  height: 8px;
+  background: #2c2c2e;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.vote-bar-fill {
+  height: 100%;
+  background: var(--blood);
+  transition: width 0.3s ease;
+}
+
+.vs-pill {
+  position: absolute;
+  background: var(--white);
+  color: #000;
+  font-family: 'Graf', sans-serif;
+  font-size: 1rem;
+  padding: 1px 10px;
+  border-radius: 12px;
+  border: 2px solid #000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.btn-next-mini {
+  position: absolute;
+  right: 4px;
+  background: var(--blood);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  padding: 3px 8px;
+  font-family: 'Graf', sans-serif;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.tag-name {
+  font-family: 'Graf', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+
+.hidden { display: none !important; }
